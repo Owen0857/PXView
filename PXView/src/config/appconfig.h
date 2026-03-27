@@ -148,6 +148,10 @@ public:
   static QString GetDecodeScriptDir();
   static QString GetProfileDir();
 
+  // Returns initial dir for file dialogs:
+  // historyDir (if set) → userHistory.openDir (current doc) → home dir
+  QString GetDialogInitDir(const QString &historyDir) const;
+
 public:
   AppOptions    appOptions;
   UserHistory   userHistory;

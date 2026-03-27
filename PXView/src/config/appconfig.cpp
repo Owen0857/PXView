@@ -434,6 +434,16 @@ QString AppConfig::GetAppDataDir()
 #endif
 }
 
+QString AppConfig::GetDialogInitDir(const QString &historyDir) const
+{
+    if (!historyDir.isEmpty())
+        return historyDir;
+    if (!userHistory.openDir.isEmpty())
+        return userHistory.openDir;
+    // Fallback: home dir (guaranteed writable; install dir may require elevation on Windows)
+    return QDir::homePath();
+}
+
 QString AppConfig::GetFirmwareDir()
 {
     QDir dir1 =  GetAppDataDir() + "/res";

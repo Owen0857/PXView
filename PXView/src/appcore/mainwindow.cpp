@@ -973,7 +973,7 @@ namespace appcore {
     void MainWindow::on_screenShot()
     {
         AppConfig &app = AppConfig::Instance();
-        QString default_name = app.userHistory.screenShotPath + "/" + APP_NAME + QDateTime::currentDateTime().toString("-yyMMdd-hhmmss");
+        QString default_name = app.GetDialogInitDir(app.userHistory.screenShotPath) + "/" + APP_NAME + QDateTime::currentDateTime().toString("-yyMMdd-hhmmss");
 
         int x = parentWidget()->pos().x();
         int y = parentWidget()->pos().y();

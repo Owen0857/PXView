@@ -48,6 +48,7 @@ struct context {
     uint64_t pre_data;
     uint64_t index;
     int type;
+    int time_precision; /* decimal places = ceil(log10(samplerate)) */
 };
 
 /*
@@ -85,6 +86,7 @@ static int init(struct sr_output *o, GHashTable *options)
     ctx->mask = 0;
     ctx->index = 0;
     ctx->type = g_variant_get_int16(g_hash_table_lookup(options, "type"));
+    ctx->time_precision = 9; /* safe default (1 ns resolution) */
 
 	/* Get the number of channels, and the unitsize. */
 	for (l = o->sdi->channels; l; l = l->next) {
@@ -217,9 +219,16 @@ static int receive(const struct sr_output *o, const struct sr_datafeed_packet *p
 		meta = packet->payload;
 		for (l = meta->config; l; l = l->next) {
 			src = l->data;
-            if (src->key == SR_CONF_SAMPLERATE)
+            if (src->key == SR_CONF_SAMPLERATE) {
+                uint64_t r;
                 ctx->samplerate = g_variant_get_uint64(src->data);
-            else if (src->key == SR_CONF_LIMIT_SAMPLES)
+                /* ceil(log10(samplerate)): smallest precision to represent 1/samplerate */
+                ctx->time_precision = 0;
+                for (r = 1; r < ctx->samplerate && r <= 1000000000000000ULL; r *= 10)
+                    ctx->time_precision++;
+                if (ctx->time_precision < 1)  ctx->time_precision = 1;
+                if (ctx->time_precision > 15) ctx->time_precision = 15;
+            } else if (src->key == SR_CONF_LIMIT_SAMPLES)
                 ctx->limit_samples = g_variant_get_uint64(src->data);
             else if (src->key == SR_CONF_REF_MIN)
                 ctx->ref_min = g_variant_get_uint32(src->data);
@@ -245,7 +254,7 @@ static int receive(const struct sr_output *o, const struct sr_datafeed_packet *p
             } 
             
             tmpv = (double)(ctx->index-1) / (double)ctx->samplerate;
-            g_string_append_printf(*out, "%0.15g", tmpv); 
+            g_string_append_printf(*out, "%.*f", ctx->time_precision, tmpv);
 
             for (j = 0; j < ctx->num_enabled_channels; j++) {
                 idx = j;

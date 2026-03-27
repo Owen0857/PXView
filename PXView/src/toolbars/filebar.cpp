@@ -151,9 +151,9 @@ void FileBar::on_actionOpen_triggered()
 
     // Show the dialog
     const QString file_name = QFileDialog::getOpenFileName(
-        this, 
-        L_S(STR_PAGE_DLG, S_ID(IDS_DLG_OPEN_FILE), "Open File"), 
-        app.userHistory.openDir,
+        this,
+        L_S(STR_PAGE_DLG, S_ID(IDS_DLG_OPEN_FILE), "Open File"),
+        app.GetDialogInitDir(app.userHistory.openDir),
         "PXView Data (*.pxlogic)");
 
     if (!file_name.isEmpty()) { 
@@ -172,9 +172,9 @@ void FileBar::on_actionLoad_triggered()
     //load session file
     AppConfig &app = AppConfig::Instance();      
     const QString file_name = QFileDialog::getOpenFileName(
-        this, 
-        L_S(STR_PAGE_DLG, S_ID(IDS_DLG_OPEN_SEESION), "Open Session"), 
-        app.userHistory.sessionDir, 
+        this,
+        L_S(STR_PAGE_DLG, S_ID(IDS_DLG_OPEN_SEESION), "Open Session"),
+        app.GetDialogInitDir(app.userHistory.sessionDir),
         "PXView Session (*.pxc)");
 
     if (!file_name.isEmpty()) {
@@ -220,9 +220,9 @@ void FileBar::on_actionStore_triggered()
       AppConfig &app = AppConfig::Instance();  
 
     QString file_name = QFileDialog::getSaveFileName(
-                this, 
+                this,
                 L_S(STR_PAGE_DLG, S_ID(IDS_DLG_SAVE_SEESION), "Save Session"),
-                app.userHistory.sessionDir,
+                app.GetDialogInitDir(app.userHistory.sessionDir),
                 "PXView Session (*.pxc)");
 
     if (!file_name.isEmpty()) {

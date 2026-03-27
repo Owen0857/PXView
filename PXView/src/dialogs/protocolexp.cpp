@@ -130,7 +130,7 @@ void ProtocolExp::accept()
 
     AppConfig &app = AppConfig::Instance();
     QString default_filter = _format_combobox->currentText();
-    QString default_name = app.userHistory.protocolExportPath + "/" + "decoder-";
+    QString default_name = app.GetDialogInitDir(app.userHistory.protocolExportPath) + "/" + "decoder-";
     default_name += _session->get_session_time().toString("-yyMMdd-hhmmss");
 
     QString file_name = QFileDialog::getSaveFileName(
@@ -151,7 +151,7 @@ void ProtocolExp::accept()
         file_name += "." + ext;
 
     QString fname = path::GetDirectoryName(file_name);
-    if (fname != app.userHistory.openDir)
+    if (fname != app.userHistory.protocolExportPath)
     {
         app.userHistory.protocolExportPath = fname;
         app.SaveHistory();

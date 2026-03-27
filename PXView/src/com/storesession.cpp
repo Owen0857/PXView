@@ -1380,16 +1380,8 @@ QString StoreSession::MakeSaveFile(bool bDlg)
 {
     QString default_name;
 
-    AppConfig &app = AppConfig::Instance(); 
-    if (app.userHistory.saveDir != "")
-    {
-        default_name = app.userHistory.saveDir + "/"  + _session->get_device()->name() + "-";
-    } 
-    else{
-        QDir _dir;
-        QString _root = _dir.home().path();                
-        default_name =  _root + "/" + _session->get_device()->name() + "-";
-    } 
+    AppConfig &app = AppConfig::Instance();
+    default_name = app.GetDialogInitDir(app.userHistory.saveDir) + "/" + _session->get_device()->name() + "-";
 
     for (const GSList *l = _session->get_device()->get_device_mode_list(); l; l = l->next) 
     {
@@ -1439,17 +1431,8 @@ QString StoreSession::MakeSaveFile(bool bDlg)
 QString StoreSession::MakeExportFile(bool bDlg)
 {
     QString default_name;
-    AppConfig &app = AppConfig::Instance();  
-    
-    if (app.userHistory.exportDir != "")
-    {
-        default_name = app.userHistory.exportDir  + "/"  + _session->get_device()->name() + "-";
-    } 
-    else{
-        QDir _dir;
-        QString _root = _dir.home().path();    
-        default_name =  _root + "/" + _session->get_device()->name() + "-";
-    }  
+    AppConfig &app = AppConfig::Instance();
+    default_name = app.GetDialogInitDir(app.userHistory.exportDir) + "/" + _session->get_device()->name() + "-";
 
     for (const GSList *l = _session->get_device()->get_device_mode_list(); l; l = l->next) {
         const sr_dev_mode *mode = (const sr_dev_mode *)l->data;
